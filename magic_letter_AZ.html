@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Magic Letter Finder</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#1f1c2c,#928dab);
+text-align:center;
+padding:40px;
+color:white;
+}
+
+.container{
+background:white;
+color:black;
+width:480px;
+margin:auto;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+h2{
+color:#6a5acd;
+}
+
+.group{
+background:#f2f4ff;
+margin:12px 0;
+padding:12px;
+border-radius:12px;
+font-weight:bold;
+}
+
+button{
+padding:10px 20px;
+margin:6px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.yes{
+background:#28a745;
+color:white;
+}
+
+.no{
+background:#dc3545;
+color:white;
+}
+
+#result{
+margin-top:25px;
+font-size:26px;
+font-weight:bold;
+color:#4e73df;
+}
+
+#thinking{
+font-size:18px;
+color:#666;
+margin-top:15px;
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔮 Magic Letter Finder</h2>
+
+<p>Think of a letter from</p>
+<h3>A – Z</h3>
+
+<p>Click YES if your letter is in the group</p>
+
+<div class="group">
+A C E G I K M O Q S U W Y
+<br>
+<button class="yes" onclick="add(1)">YES</button>
+<button class="no" onclick="add(0)">NO</button>
+</div>
+
+<div class="group">
+B C F G J K N O R S V W Z
+<br>
+<button class="yes" onclick="add(2)">YES</button>
+<button class="no" onclick="add(0)">NO</button>
+</div>
+
+<div class="group">
+D E F G L M N O T U V W
+<br>
+<button class="yes" onclick="add(4)">YES</button>
+<button class="no" onclick="add(0)">NO</button>
+</div>
+
+<div class="group">
+H I J K L M N O X Y Z
+<br>
+<button class="yes" onclick="add(8)">YES</button>
+<button class="no" onclick="add(0)">NO</button>
+</div>
+
+<div class="group">
+P Q R S T U V W X Y Z
+<br>
+<button class="yes" onclick="add(16)">YES</button>
+<button class="no" onclick="add(0)">NO</button>
+</div>
+
+<div id="thinking">🔮 Reading your mind...</div>
+
+<div id="result"></div>
+
+</div>
+
+<!-- Magic sound -->
+<audio id="magicSound">
+<source src="https://www.soundjay.com/magic/sounds/magic-chime-02.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let total = 0;
+let clicks = 0;
+
+function add(value){
+
+total += value;
+clicks++;
+
+if(clicks == 5){
+
+document.getElementById("thinking").style.display="block";
+
+setTimeout(function(){
+
+let letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let letter = letters[total-1];
+
+document.getElementById("thinking").style.display="none";
+
+document.getElementById("result").innerHTML =
+"✨ Your Letter Is: <br><span style='font-size:40px;color:#ff6600'>" + letter + "</span>";
+
+document.getElementById("magicSound").play();
+
+},5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
